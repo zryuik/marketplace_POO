@@ -8,11 +8,7 @@ from marketplace.servicos import (
 
 
 class GerenciadorMarketplace:
-    """Facade que agrupa serviços do marketplace (Pedido e Avaliação).
-
-    Objetivo: oferecer uma API simples similar ao gerenciador do projeto
-    `P.O.O - Notificador Com S.O.L.I.D` para ser usada pelo `menu`/`main`.
-    """
+    
 
     def __init__(self):
         self.repositorio_vendedor = RepositorioEmMemoria()
