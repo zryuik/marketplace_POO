@@ -2,15 +2,9 @@
 
 ## Sobre o Projeto
 
-Este projeto foi desenvolvido em **Python** como trabalho acadêmico da disciplina de **Programação Orientada a Objetos (POO)**, no **3º período do curso de Análise e Desenvolvimento de Sistemas (ADS)**.
+Projeto desenvolvido em **Python** para a disciplina de **Programação Orientada a Objetos (POO)** do curso de **Análise e Desenvolvimento de Sistemas (ADS)**.
 
-O sistema simula um marketplace, permitindo o gerenciamento de vendedores, produtos, pedidos, avaliações e pagamentos, seguindo boas práticas de desenvolvimento de software e os princípios **SOLID**.
-
----
-
-## Objetivo
-
-Desenvolver uma aplicação orientada a objetos capaz de representar as operações básicas de um marketplace, com foco em organização, manutenção, escalabilidade e reutilização de código.
+A aplicação simula um marketplace, permitindo o gerenciamento de vendedores, produtos, pedidos, avaliações e pagamentos. O projeto foi estruturado com foco em boas práticas de desenvolvimento e na aplicação dos princípios **SOLID**, visando um código organizado, extensível e de fácil manutenção.
 
 ---
 
@@ -21,32 +15,23 @@ Desenvolver uma aplicação orientada a objetos capaz de representar as operaç�
 * Criação e controle de pedidos;
 * Sistema de avaliações;
 * Processamento de pagamentos;
-* Estrutura preparada para inclusão de novos meios de pagamento.
+* Suporte à adição de novos métodos de pagamento.
 
 ---
 
-## Arquitetura e Princípios SOLID
+## Princípios SOLID Aplicados
 
-O projeto foi desenvolvido aplicando conceitos fundamentais da Programação Orientada a Objetos e os princípios SOLID.
+### SRP — Single Responsibility Principle
 
-### ▶ SRP — Single Responsibility Principle
+O módulo de avaliações possui responsabilidade única, concentrando exclusivamente as regras relacionadas às avaliações.
 
-O módulo de avaliações possui responsabilidade única, sendo responsável exclusivamente pela lógica relacionada às avaliações dos produtos e vendedores.
+### OCP — Open/Closed Principle
 
-### ▶ OCP — Open/Closed Principle
+O sistema de pagamentos foi projetado para permitir a inclusão de novos métodos de pagamento sem necessidade de modificar o código existente.
 
-O sistema de pagamentos foi projetado para permitir a inclusão de novos métodos de pagamento sem alterar o código já existente.
+### DIP — Dependency Inversion Principle
 
-Exemplos de métodos suportados ou facilmente extensíveis:
-
-* Cartão de Crédito
-* PIX
-* Boleto
-* Novos métodos futuros
-
-### ▶ DIP — Dependency Inversion Principle
-
-A camada de persistência depende de abstrações em vez de implementações concretas, reduzindo o acoplamento entre os componentes do sistema e facilitando futuras mudanças na forma de armazenamento dos dados.
+A camada de persistência depende de abstrações em vez de implementações concretas, reduzindo o acoplamento e facilitando futuras alterações.
 
 ---
 
@@ -60,37 +45,7 @@ A camada de persistência depende de abstrações em vez de implementações con
 
 ---
 
-## Estrutura do Sistema
-
-O marketplace controla os seguintes elementos:
-
-* [Usuários] Vendedores
-* [Produtos] Produtos
-* [Pedidos] Pedidos
-* [Avaliações] Avaliações
-* [Pagamentos] Pagamentos
-
----
-
-## Contexto Acadêmico
-
-### Problema 9 — Sistema de Marketplace
-
-Um marketplace deseja controlar:
-
-* Vendedores
-* Produtos
-* Pedidos
-* Avaliações
-* Pagamentos
-
-Além disso, o sistema deve aceitar novos meios de pagamento futuramente, mantendo uma arquitetura extensível e de baixo acoplamento através da aplicação dos princípios SOLID.
-
----
-
-## Objetivos de Aprendizagem
-
-Este projeto teve como foco a aplicação prática de:
+## Conceitos Aplicados
 
 * Encapsulamento
 * Herança
@@ -98,6 +53,4 @@ Este projeto teve como foco a aplicação prática de:
 * Abstração
 * Interfaces e abstrações
 * Boas práticas de desenvolvimento
-* Princípios SOLID
-
----
+* Arquitetura orientada a objetos
