@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Produtos - Admin{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2><i class="fas fa-box" style="color: var(--cyan);"></i> Produtos</h2>
+    <button class="btn btn-cyan" onclick="abrirModal()"><i class="fas fa-plus"></i> Novo Produto</button>
+</div>
+
+<div class="card">
+    {% if produtos %}
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr><th>ID</th><th>Nome</th><th>Preco</th><th>Vendedor</th><th>Acoes</th></tr>
+            </thead>
+            <tbody>
+                {% for p in produtos %}
+                <tr>
+                    <td style="font-family: monospace; font-size: 0.8rem;">{{ p.id[:8] }}...</td>
+                    <td>{{ p.nome }}</td>
+                    <td>R$ {{ "%.2f"|format(p.preco) }}</td>
+                    <td>{{ p.vendedor_nome or '---' }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('admin_remover_produto', id=p.id) }}" style="display:inline;">
+                            <button class="btn btn-danger btn-sm" onclick="return confirm('Remover produto?')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-box"></i>
+        <p>Nenhum produto cadastrado.</p>
+    </div>
+    {% endif %}
+</div>
+
+<div class="modal-overlay" id="modal-produto">
+    <div class="modal">
+        <h3><i class="fas fa-box"></i> Novo Produto</h3>
+        <form method="POST" action="{{ url_for('admin_produtos') }}">
+            <div class="form-group">
+                <label>Nome</label>
+                <input type="text" name="nome" class="form-control" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Preco (R$)</label>
+                    <input type="number" name="preco" class="form-control" step="0.01" min="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Vendedor</label>
+                    <select name="vendedor_id" class="form-control" required>
+                        <option value="">Selecione</option>
+                        {% for v in vendedores %}
+                        <option value="{{ v.id }}">{{ v.nome }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="submit" class="btn btn-cyan"><i class="fas fa-check"></i> Salvar</button>
+                <button type="button" class="btn btn-outline" onclick="fecharModal()"><i class="fas fa-times"></i> Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function abrirModal() { document.getElementById('modal-produto').classList.add('active'); }
+function fecharModal() { document.getElementById('modal-produto').classList.remove('active'); }
+document.getElementById('modal-produto').addEventListener('click', function(e) {
+    if (e.target === this) fecharModal();
+});
+</script>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Novo Pedido{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2><i class="fas fa-cart-plus" style="color: var(--cyan);"></i> Novo Pedido</h2>
+</div>
+
+<div class="card" style="max-width: 500px;">
+    <h3 style="margin-bottom: 16px; color: #fff;">{{ produto.nome }}</h3>
+    <p style="color: var(--cyan); font-size: 1.2rem; font-weight: 700; margin-bottom: 20px;">
+        R$ {{ "%.2f"|format(produto.preco) }}
+    </p>
+
+    <form method="POST">
+        <div class="form-group">
+            <label>Quantidade</label>
+            <input type="number" name="quantidade" class="form-control" min="1" value="1" required>
+        </div>
+        <div class="form-group">
+            <label>Metodo de Pagamento</label>
+            <select name="metodo" class="form-control" required>
+                <option value="">Selecione</option>
+                <option value="PIX">PIX</option>
+                <option value="Boleto">Boleto</option>
+                <option value="Cartao de Credito">Cartao de Credito</option>
+                <option value="PayPal">PayPal</option>
+            </select>
+        </div>
+        <div class="modal-actions">
+            <button type="submit" class="btn btn-cyan"><i class="fas fa-check"></i> Confirmar Pedido</button>
+            <a href="{{ url_for('cliente_loja') }}" class="btn btn-outline"><i class="fas fa-times"></i> Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

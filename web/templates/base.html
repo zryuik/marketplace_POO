@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Marketplace{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/" class="navbar-brand">Market<span>POO</span></a>
+            {% if session.get('usuario_id') %}
+            <ul class="nav-links">
+                {% if session.get('eh_admin') %}
+                <li><a href="{{ url_for('admin_painel') }}" class="{% if request.path.startswith('/admin') %}active{% endif %}"><i class="fas fa-shield-hound"></i> Admin</a></li>
+                <li><a href="{{ url_for('admin_vendedores') }}" class="{% if request.path == '/admin/vendedores' %}active{% endif %}"><i class="fas fa-store"></i> Vendedores</a></li>
+                <li><a href="{{ url_for('admin_produtos') }}" class="{% if request.path == '/admin/produtos' %}active{% endif %}"><i class="fas fa-box"></i> Produtos</a></li>
+                <li><a href="{{ url_for('admin_clientes') }}" class="{% if request.path == '/admin/clientes' %}active{% endif %}"><i class="fas fa-users"></i> Clientes</a></li>
+                <li><a href="{{ url_for('admin_avaliacoes') }}" class="{% if request.path == '/admin/avaliacoes' %}active{% endif %}"><i class="fas fa-star"></i> Avaliacoes</a></li>
+                {% else %}
+                <li><a href="{{ url_for('cliente_loja') }}" class="{% if request.path == '/loja' %}active{% endif %}"><i class="fas fa-store"></i> Loja</a></li>
+                <li><a href="{{ url_for('cliente_meus_pedidos') }}" class="{% if request.path == '/meus-pedidos' %}active{% endif %}"><i class="fas fa-truck"></i> Meus Pedidos</a></li>
+                {% endif %}
+            </ul>
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <span>{{ session.get('email_usuario', '') }}</span>
+                <a href="{{ url_for('logout') }}" class="btn btn-outline btn-sm"><i class="fas fa-right-from-bracket"></i> Sair</a>
+            </div>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="flash flash-{{ category }} fade-in">
+            <i class="fas fa-{% if category == 'success' %}check-circle{% else %}exclamation-circle{% endif %}"></i>
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

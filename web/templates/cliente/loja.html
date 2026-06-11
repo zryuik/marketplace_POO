@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Loja - Marketplace{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2><i class="fas fa-store" style="color: var(--cyan);"></i> Loja</h2>
+</div>
+
+{% if produtos %}
+<div class="product-grid">
+    {% for p in produtos %}
+    <div class="product-card fade-in">
+        <h3>{{ p.nome }}</h3>
+        <div class="price">R$ {{ "%.2f"|format(p.preco) }}</div>
+        <div class="seller"><i class="fas fa-user"></i> {{ p.vendedor_nome or 'Vendedor' }}</div>
+        <a href="{{ url_for('cliente_novo_pedido', produto_id=p.id) }}" class="btn btn-cyan btn-sm">
+            <i class="fas fa-cart-plus"></i> Comprar
+        </a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <i class="fas fa-box-open"></i>
+    <p>Nenhum produto disponivel no momento.</p>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Avaliar Produto{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2><i class="fas fa-star" style="color: var(--cyan);"></i> Avaliar Produto</h2>
+</div>
+
+<div class="card" style="max-width: 500px;">
+    <p style="color: var(--text-secondary); margin-bottom: 20px;">
+        Pedido <strong style="color: #fff;">#{{ pedido.id[:8] }}</strong>
+        &mdash; R$ {{ "%.2f"|format(pedido.total) }}
+    </p>
+
+    <form method="POST">
+        <div class="form-group">
+            <label>Nota (1 a 5)</label>
+            <div style="display: flex; gap: 8px; font-size: 1.8rem;" id="estrelas">
+                {% for i in range(1, 6) %}
+                <span class="estrela" data-value="{{ i }}" style="cursor: pointer; color: #444; transition: color 0.2s;"
+                      onmouseover="destacar({{ i }})" onclick="selecionar({{ i }})">
+                    <i class="fas fa-star"></i>
+                </span>
+                {% endfor %}
+            </div>
+            <input type="hidden" name="nota" id="nota-input" value="0">
+        </div>
+        <div class="form-group">
+            <label>Comentario</label>
+            <textarea name="comentario" class="form-control" placeholder="Conte sua experiencia com o produto..." required></textarea>
+        </div>
+        <div class="modal-actions">
+            <button type="submit" class="btn btn-cyan"><i class="fas fa-check"></i> Enviar Avaliacao</button>
+            <a href="{{ url_for('cliente_meus_pedidos') }}" class="btn btn-outline"><i class="fas fa-times"></i> Cancelar</a>
+        </div>
+    </form>
+</div>
+
+<script>
+function destacar(valor) {
+    document.querySelectorAll('.estrela').forEach(function(el) {
+        var v = parseInt(el.dataset.value);
+        el.style.color = v <= valor ? '#ffcc00' : '#444';
+    });
+}
+
+function selecionar(valor) {
+    document.getElementById('nota-input').value = valor;
+    document.querySelectorAll('.estrela').forEach(function(el) {
+        var v = parseInt(el.dataset.value);
+        el.style.color = v <= valor ? '#ffcc00' : '#444';
+    });
+}
+
+document.getElementById('estrelas').addEventListener('mouseleave', function() {
+    var selecionada = parseInt(document.getElementById('nota-input').value);
+    document.querySelectorAll('.estrela').forEach(function(el) {
+        var v = parseInt(el.dataset.value);
+        el.style.color = v <= selecionada ? '#ffcc00' : '#444';
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Entrar - Marketplace{% endblock %}
+{% block content %}
+<div class="login-page">
+    <div class="login-card fade-in">
+        <div class="logo">Market<span>POO</span></div>
+        <p class="subtitle">Sistema de Marketplace - POO</p>
+
+        <form method="POST" action="{{ url_for('login') }}">
+            <div class="form-group">
+                <input type="email" name="email" class="form-control" placeholder="E-mail" required autofocus>
+            </div>
+            <div class="form-group">
+                <input type="password" name="senha" class="form-control" placeholder="Senha" required>
+            </div>
+            <button type="submit" class="btn btn-cyan btn-block">
+                <i class="fas fa-right-to-bracket"></i> Entrar
+            </button>
+        </form>
+
+        <div class="switch-link">
+            <a href="{{ url_for('cadastro') }}"><i class="fas fa-user-plus"></i> Criar conta</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

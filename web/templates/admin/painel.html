@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Painel - Admin{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2><i class="fas fa-shield-hound" style="color: var(--cyan);"></i> Painel Admin</h2>
+</div>
+
+<div class="card-grid">
+    <div class="card stat-card">
+        <i class="fas fa-store"></i>
+        <div class="stat-value">{{ estatisticas.vendedores }}</div>
+        <div class="stat-label">Vendedores</div>
+    </div>
+    <div class="card stat-card">
+        <i class="fas fa-box"></i>
+        <div class="stat-value">{{ estatisticas.produtos }}</div>
+        <div class="stat-label">Produtos</div>
+    </div>
+    <div class="card stat-card">
+        <i class="fas fa-truck"></i>
+        <div class="stat-value">{{ estatisticas.pedidos }}</div>
+        <div class="stat-label">Pedidos</div>
+    </div>
+    <div class="card stat-card">
+        <i class="fas fa-star"></i>
+        <div class="stat-value">{{ estatisticas.avaliacoes }}</div>
+        <div class="stat-label">Avaliacoes</div>
+    </div>
+</div>
+
+<div class="card">
+    <h3 style="margin-bottom: 16px; font-size: 0.9rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px;">
+        <i class="fas fa-list"></i> Ultimos Pedidos
+    </h3>
+    {% if pedidos %}
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr><th>ID</th><th>Comprador</th><th>Total</th><th>Metodo</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                {% for p in pedidos %}
+                <tr>
+                    <td style="font-family: monospace; font-size: 0.8rem;">{{ p.id[:8] }}...</td>
+                    <td>{{ p.comprador_nome }}</td>
+                    <td>R$ {{ "%.2f"|format(p.total) }}</td>
+                    <td>{{ p.metodo_pagamento or '-' }}</td>
+                    <td><span class="badge badge-{{ p.status }}">{{ p.status }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-inbox"></i>
+        <p>Nenhum pedido ainda.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

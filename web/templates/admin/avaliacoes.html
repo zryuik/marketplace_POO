@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Avaliacoes - Admin{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2><i class="fas fa-star" style="color: var(--cyan);"></i> Avaliacoes</h2>
+</div>
+
+{% if avaliacoes %}
+<div class="review-grid">
+    {% for a in avaliacoes %}
+    <div class="review-card fade-in">
+        <div class="review-header">
+            <div class="review-estrelas">
+                {% for i in range(5) %}
+                <i class="fas fa-star{% if i < a.nota %} active{% endif %}"></i>
+                {% endfor %}
+            </div>
+            <span class="review-data">{{ a.created_at[:10] if a.created_at else '' }}</span>
+        </div>
+        <div class="review-produto">
+            <i class="fas fa-box"></i> {{ a.produto_nome }}
+        </div>
+        <p class="review-comentario">"{{ a.comentario }}"</p>
+        <div class="review-comprador">
+            <i class="fas fa-user"></i> {{ a.comprador_nome }}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <i class="fas fa-star"></i>
+    <p>Nenhuma avaliacao registrada ainda.</p>
+</div>
+{% endif %}
+{% endblock %}
